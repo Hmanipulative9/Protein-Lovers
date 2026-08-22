@@ -213,7 +213,7 @@ export default function HomePage() {
         <div className="container">
           <h1 style={{ fontWeight: 800 }}>তাজা নদীর মাছের নিরাপদ বাজার</h1>
           <p style={{ margin: '12px auto 24px', fontSize: '16px', maxWidth: '600px', color: 'var(--text-muted)' }}>
-            শতভাগ তাza ও ফরমালিন মুক্ত দেশি মাছ সরাসরি নদী ও হাওর থেকে সংগৃহীত। ক্যাশ অন ডেলিভারিতে দ্রুত পৌছে যাবে আপনার ঠিকানায়!
+            শতভাগ তাজা ও ফরমালিন মুক্ত দেশি মাছ সরাসরি নদী ও হাওর থেকে সংগৃহীত। ক্যাশ অন ডেলিভারিতে দ্রুত পৌছে যাবে আপনার ঠিকানায়!
           </p>
 
           {/* Search bar */}
@@ -281,9 +281,9 @@ export default function HomePage() {
             </h2>
             <div className="grid-cols-1 grid-cols-2 grid-cols-3">
               {filteredFish.map((fish) => (
-                <div 
-                  key={fish.id} 
-                  className="fish-card" 
+                <div
+                  key={fish.id}
+                  className="fish-card"
                   style={{ cursor: 'pointer' }}
                   onClick={() => router.push(`/fish/${fish.id}`)}
                 >
@@ -300,13 +300,13 @@ export default function HomePage() {
                         <span style={{ fontSize: '13px' }}>💡 {fish.note}</span>
                       </div>
                     )}
-                    
+
                     <div className="fish-card-footer" style={{ gap: '12px', width: '100%', marginTop: '12px', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
                       <span className="fish-card-price" style={{ alignSelf: 'flex-start' }}>৳{toBanglaDigits(fish.price)}</span>
-                      
+
                       <div className="flex" style={{ gap: '8px', width: '100%' }}>
-                        <button 
-                          className="btn btn-secondary btn-sm" 
+                        <button
+                          className="btn btn-secondary btn-sm"
                           style={{ flexGrow: 1, padding: '10px 8px', gap: '4px' }}
                           onClick={(e) => {
                             e.stopPropagation();
@@ -316,8 +316,8 @@ export default function HomePage() {
                           <ShoppingCart size={15} />
                           <span style={{ fontSize: '13px' }}>ঝুড়িতে রাখুন</span>
                         </button>
-                        <button 
-                          className="btn btn-accent btn-sm" 
+                        <button
+                          className="btn btn-accent btn-sm"
                           style={{ flexGrow: 1, padding: '10px 8px', gap: '4px' }}
                           onClick={(e) => {
                             e.stopPropagation();
@@ -488,22 +488,20 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="footer" style={{ borderTop: '1px solid var(--border-color)', backgroundColor: 'var(--bg-card)', padding: '40px 20px', marginTop: '60px' }}>
         <div className="container" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', textAlign: 'center' }}>
-          
+
           {/* Logo in footer */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <img src="/logo.png" alt="Protin Lovers Logo" style={{ height: '40px', width: 'auto', borderRadius: '4px', backgroundColor: 'white', padding: '2px' }} />
             <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-white)' }}>প্রোটিন লাভার্স</span>
           </div>
 
-          <p style={{ maxWidth: '500px', fontSize: '14px', color: 'var(--text-muted)', margin: '0 auto' }}>
-            শতভাগ তাজা ও ভেজালমুক্ত মাছ সরাসরি নদী থেকে আপনার ঘরে পৌঁছে দিতে আমরা প্রতিশ্রুতিবদ্ধ।
-          </p>
+
 
           {/* Social Acc Links & Contact Details */}
           <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '10px' }}>
             <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-white)', fontSize: '14px' }}>
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" stroke="none" style={{ display: 'inline-block', verticalAlign: 'middle' }}>
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
               <span style={{ textDecoration: 'underline' }}>ফেসবুক পেজ</span>
             </a>

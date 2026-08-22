@@ -6,6 +6,8 @@ import { toBanglaDigits, toEnglishDigits } from '@/lib/utils';
 import { ArrowLeft, Camera, Loader2, Trash } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import Cropper from 'react-easy-crop';
+import { getCroppedImg } from '@/lib/crop-image';
 
 export default function AddFishPage() {
   const [name, setName] = useState('');
@@ -24,6 +26,14 @@ export default function AddFishPage() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [videoPreview, setVideoPreview] = useState<string | null>(null);
   
+  // Cropper states
+  const [cropImageSrc, setCropImageSrc] = useState<string | null>(null);
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<any>(null);
+  const [showCropper, setShowCropper] = useState(false);
+  const [croppingFile, setCroppingFile] = useState<File | null>(null);
+  
   const [isSaving, setIsSaving] = useState(false);
   const router = useRouter();
 
@@ -31,12 +41,48 @@ export default function AddFishPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setImageFile(file);
+    setCroppingFile(file);
     const reader = new FileReader();
     reader.onloadend = () => {
-      setImagePreview(reader.result as string);
+      setCropImageSrc(reader.result as string);
+      setShowCropper(true);
+      setZoom(1);
+      setCrop({ x: 0, y: 0 });
     };
     reader.readAsDataURL(file);
+    // Reset file input value so same file can be re-selected if cancelled
+    e.target.value = '';
+  };
+
+  const onCropComplete = (croppedArea: any, croppedAreaPixels: any) => {
+    setCroppedAreaPixels(croppedAreaPixels);
+  };
+
+  const handleSaveCrop = async () => {
+    if (!cropImageSrc || !croppedAreaPixels || !croppingFile) return;
+    try {
+      const croppedBlob = await getCroppedImg(cropImageSrc, croppedAreaPixels);
+      const croppedFile = new File([croppedBlob], croppingFile.name, {
+        type: 'image/jpeg'
+      });
+
+      setImageFile(croppedFile);
+      const croppedUrl = URL.createObjectURL(croppedBlob);
+      setImagePreview(croppedUrl);
+
+      setShowCropper(false);
+      setCropImageSrc(null);
+      setCroppingFile(null);
+    } catch (e) {
+      console.error('Failed to crop image:', e);
+      alert('ছবি ক্রপ করতে ব্যর্থ হয়েছে। দয়া করে আবার চেষ্টা করুন।');
+    }
+  };
+
+  const handleCancelCrop = () => {
+    setShowCropper(false);
+    setCropImageSrc(null);
+    setCroppingFile(null);
   };
 
   const handleAdditionalImagesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -534,6 +580,96 @@ export default function AddFishPage() {
           <p>© {new Date().getFullYear()} প্রোটিন লাভার্স - সকল স্বত্ব সংরক্ষিত।</p>
         </div>
       </footer>
+
+      {/* Cropper Modal Overlay */}
+      {showCropper && cropImageSrc && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(5, 8, 16, 0.95)',
+          zIndex: 9999,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '20px'
+        }}>
+          <div style={{
+            width: '100%',
+            maxWidth: '480px',
+            backgroundColor: '#0f172a',
+            borderRadius: 'var(--radius-lg)',
+            border: '1px solid var(--border-color)',
+            overflow: 'hidden',
+            boxShadow: 'var(--shadow-lg)',
+            display: 'flex',
+            flexDirection: 'column'
+          }}>
+            <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontWeight: 700, fontSize: '16px', color: 'var(--text-white)' }}>ছবিটি ক্রপ করুন (১:১ স্কয়ার)</span>
+            </div>
+            
+            <div style={{ position: 'relative', width: '100%', height: '320px', backgroundColor: '#000' }}>
+              <Cropper
+                image={cropImageSrc}
+                crop={crop}
+                zoom={zoom}
+                aspect={1}
+                onCropChange={setCrop}
+                onCropComplete={onCropComplete}
+                onZoomChange={setZoom}
+              />
+            </div>
+            
+            {/* Controls */}
+            <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {/* Zoom Slider */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--text-muted)' }}>
+                  <span>জুম নিয়ন্ত্রণ</span>
+                  <span>{Math.round(zoom * 100)}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={1}
+                  max={3}
+                  step={0.1}
+                  value={zoom}
+                  onChange={(e) => setZoom(parseFloat(e.target.value))}
+                  style={{
+                    width: '100%',
+                    accentColor: 'var(--primary-color)',
+                    cursor: 'pointer'
+                  }}
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div style={{ display: 'flex', gap: '12px' }}>
+                <button
+                  type="button"
+                  onClick={handleCancelCrop}
+                  className="btn btn-secondary"
+                  style={{ flex: 1, padding: '10px' }}
+                >
+                  বাতিল করুন
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveCrop}
+                  className="btn btn-primary"
+                  style={{ flex: 1, padding: '10px' }}
+                >
+                  ক্রপ সম্পন্ন করুন
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <style jsx global>{`
         @keyframes spin {

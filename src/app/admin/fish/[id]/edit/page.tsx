@@ -6,6 +6,8 @@ import { toBanglaDigits, toEnglishDigits } from '@/lib/utils';
 import { ArrowLeft, Camera, Loader2, Trash } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import Cropper from 'react-easy-crop';
+import { getCroppedImg } from '@/lib/crop-image';
 
 interface FishItem {
   id: string;
@@ -77,6 +79,14 @@ export default function EditFishPage({ params }: PageProps) {
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [videoPreview, setVideoPreview] = useState<string | null>(null);
   const [originalVideoUrl, setOriginalVideoUrl] = useState<string | null>(null);
+
+  // Cropper states
+  const [cropImageSrc, setCropImageSrc] = useState<string | null>(null);
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<any>(null);
+  const [showCropper, setShowCropper] = useState(false);
+  const [croppingFile, setCroppingFile] = useState<File | null>(null);
 
   const [inStock, setInStock] = useState(true);
   const [isLoading, setIsLoading] = useState(true);

@@ -28,14 +28,14 @@ export interface SiteSettings {
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  facebookUrl: 'https://facebook.com/protinlovers',
+  facebookUrl: 'https://www.facebook.com/ProteiNLoversBd',
   whatsappUrl: 'https://wa.me/+8801881305361',
   emailAddress: 'hhasnayen@gmail.com',
   deliveryInside: 80,
   deliveryOutside: 130,
   maintenanceMode: false,
-  adminEmail: 'admin@protinlovers.com',
-  adminPassword: 'admin'
+  adminEmail: process.env.NEXT_PUBLIC_ADMIN_EMAIL || '',
+  adminPassword: process.env.NEXT_PUBLIC_ADMIN_PASSWORD || ''
 };
 
 export function getSiteSettings(): SiteSettings {

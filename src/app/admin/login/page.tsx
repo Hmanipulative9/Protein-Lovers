@@ -33,7 +33,7 @@ export default function AdminLoginPage() {
 
     // Mock Login support for easy demoing/testing
     const settings = getSiteSettings();
-    if (email === settings.adminEmail && password === settings.adminPassword) {
+    if (settings.adminEmail && settings.adminPassword && email === settings.adminEmail && password === settings.adminPassword) {
       localStorage.setItem('protin_lovers_admin_session', 'true');
       router.push('/admin/fish');
       return;

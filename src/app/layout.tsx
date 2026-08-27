@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/cart-context";
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -34,6 +35,7 @@ export default function RootLayout({
         <CartProvider>
           {children}
         </CartProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
